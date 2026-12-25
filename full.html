@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://appsforoffice.microsoft.com; style-src 'self'; img-src 'self'; frame-src https://appsforoffice.microsoft.com; connect-src https://openrouter.ai; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Email Responder AI</title>
+  <link rel="icon" href="icon-32.png">
+  <link rel="stylesheet" href="full-pane.css">
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" defer></script>
+  <script src="full-pane.js" defer></script>
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">COMPLÉMENT OUTLOOK</p><h1>Email Responder AI</h1>
+    <p class="tagline">Un brouillon pour le courriel ouvert</p>
+    <p>Le complément n’envoie jamais de courriel.</p>
+  </header>
+  <p id="status" role="status" aria-live="polite">Connexion à Outlook…</p>
+  <div id="workspace" hidden>
+    <section aria-labelledby="mail-heading">
+      <h2 id="mail-heading">1. Vérifie le courriel</h2>
+      <button id="load" type="button">Lire le courriel ouvert</button>
+      <div id="mail" hidden>
+        <p class="hint">Voici le texte qu’Outlook a lu. Il peut contenir un historique cité. Tu peux retirer ce que tu ne veux pas transmettre. Les pièces jointes ne sont pas lues. Ne transmets pas de données confidentielles ou critiques.</p>
+        <label for="subject">Objet à transmettre</label>
+        <input type="text" id="subject" autocomplete="off" spellcheck="false">
+        <label for="message">Texte à transmettre</label>
+        <textarea id="message" rows="7" spellcheck="false"></textarea>
+      </div>
+    </section>
+    <section aria-labelledby="draft-heading">
+      <h2 id="draft-heading">2. Prépare une réponse</h2>
+      <details id="settings">
+        <summary>Paramètres OpenRouter</summary>
+        <p class="hint">La clé est conservée dans le stockage de ce volet, sur cet appareil et pour cette adresse. Ce n’est pas un coffre-fort : la page peut relire la clé. Utilise une clé dédiée avec un plafond de dépenses.</p>
+        <label for="key">Clé API OpenRouter</label>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="none">
+        <button id="save" type="button">Enregistrer la clé</button>
+        <button id="forget" type="button">Oublier la clé</button>
+        <p id="key-status" class="hint" role="status"></p>
+      </details>
+      <label for="model">Identifiant du modèle OpenRouter</label>
+      <input id="model" type="text" placeholder="ex. openai/gpt-4.1-mini" maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none">
+      <label for="idea">Ton idée de réponse (facultatif)</label>
+      <textarea id="idea" rows="3" maxlength="2000" disabled></textarea>
+      <label class="approval"><input id="approved" type="checkbox" disabled><span>J’ai vérifié l’objet, le texte et mon idée. J’autorise leur transmission à OpenRouter et au fournisseur du modèle. La génération peut coûter des crédits.</span></label>
+      <button id="generate" class="primary" type="button" disabled>Générer avec OpenRouter</button>
+      <p id="operation" class="hint" role="status"></p>
+    </section>
+    <section id="output" aria-labelledby="output-heading" hidden>
+      <h2 id="output-heading">3. Relis le brouillon</h2>
+      <label for="draft" class="visually-hidden">Brouillon modifiable</label>
+      <textarea id="draft" rows="9" maxlength="6000"></textarea>
+      <button id="reply" type="button" hidden>Ouvrir la réponse dans Outlook</button>
+      <button id="copy" type="button">Copier le brouillon</button>
+      <p id="hint" class="hint">Tu peux modifier le texte avant de l’insérer. Vérifie le destinataire dans Outlook.</p>
+      <p id="reply-status" class="hint" role="status"></p>
+    </section>
+  </div>
+</main>
+</body>
+</html>
